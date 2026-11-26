@@ -47,8 +47,8 @@ The advanced Compose stack started agent, Redis, Qdrant, and Nginx. Health and a
 
 ## Part 3: Cloud Deployment
 
-- Public URL: **Not deployed**. Render is selected and authenticated, but the service has not been created; no URL or screenshot is claimed.
-- Railway config selects the Dockerfile builder and `/health` health check. Render defines a Docker web service, a generated API key, and a managed Redis Key Value service. Railway is a compact service config; Render's Blueprint describes both web and Redis resources.
+- Public URL: https://day14-agent-rla9.onrender.com (Render Free plan).
+- Render Blueprint `day14-agent-stack` created a Free Docker web service and Free Key Value service. `/health` and `/ready` returned HTTP 200; a valid `POST /ask` without an API key returned HTTP 401. The free web service can spin down after inactivity, and free Redis data is not persistent. Railway config selects the Dockerfile builder and `/health` health check.
 - Cloud Run pipeline summary: Cloud Build installs dependencies and runs pytest, builds an image tagged with the commit SHA and `latest`, pushes both tags, then deploys the SHA-tagged image to Cloud Run in `asia-southeast1`. The service manifest configures public ingress, concurrency, scaling limits, resource limits, environment/secrets, liveness, and startup probes.
 
 ## Part 4: API Security
@@ -85,4 +85,4 @@ See [`BENCHMARK_REPORT.md`](BENCHMARK_REPORT.md). The measured load/eval JSON fi
 
 - Used Copilot to implement the Part 6 skeleton TODOs, add the Part 7 question-length histogram and eval knowledge-base entries, and create the CI quality-gate workflow.
 - Validation performed: Part 6 checker, in-flight Docker shutdown test, Parts 1/2/4/5 endpoint tests, Part 7 load/eval/scale reports, Prometheus alert firing, Grafana dashboard, and Jaeger trace/log correlation.
-- Reviewed the reported results against actual command output and saved JSON/CSV. Cloud deployment remains pending service creation; no public URL is claimed.
+- Reviewed the reported results against actual command output and saved JSON/CSV. Render Free deployment is live at the URL listed in Part 3; `/health` and `/ready` were verified.
