@@ -25,7 +25,9 @@ RUN chown -R agent:agent /app
 
 USER agent
 
-ENV PATH=/home/agent/.local/bin:$PATH
+ENV PATH=/home/agent/.local/bin:$PATH \
+    PYTHONUSERBASE=/home/agent/.local \
+    HOME=/home/agent
 ENV PYTHONPATH=/app
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1

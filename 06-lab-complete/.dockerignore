@@ -5,3 +5,18 @@
 #   • virtualenv: venv/, .venv/
 #   • .git/, tài liệu, thư mục benchmark-observability/ (Part 7)...
 # ============================================================
+# Environment secrets; keep the committed template.
+.env
+.env.*
+!.env.example
+
+# Python artifacts and virtual environments.
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Repository metadata and lab materials not needed in the image.
+.git/
+benchmark-observability/
+*.md
